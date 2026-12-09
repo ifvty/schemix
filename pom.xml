@@ -35,6 +35,16 @@
         <fawe.version>2.16.1</fawe.version>
         <paper.version>1.21.8-R0.1-SNAPSHOT</paper.version>
         <junit.version>5.10.2</junit.version>
+        <!-- FAWE-Core declares these as runtime-scope dependencies, which Maven drops for a "provided" dependency.
+             On a real server they are supplied by Paper / the FAWE plugin; for unit tests we declare them explicitly. -->
+        <guava.version>33.3.1-jre</guava.version>
+        <fastutil.version>8.5.15</fastutil.version>
+        <gson.version>2.11.0</gson.version>
+        <log4j.version>2.24.1</log4j.version>
+        <commons-lang3.version>3.17.0</commons-lang3.version>
+        <parallelgzip.version>1.0.5</parallelgzip.version>
+        <lz4.version>1.8.0</lz4.version>
+        <zstd.version>1.5.6-3</zstd.version>
     </properties>
 
     <repositories>
@@ -58,6 +68,54 @@
                 <scope>provided</scope>
             </dependency>
             <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>it.unimi.dsi</groupId>
+                <artifactId>fastutil</artifactId>
+                <version>${fastutil.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.google.code.gson</groupId>
+                <artifactId>gson</artifactId>
+                <version>${gson.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-api</artifactId>
+                <version>${log4j.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${commons-lang3.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.anarres</groupId>
+                <artifactId>parallelgzip</artifactId>
+                <version>${parallelgzip.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.lz4</groupId>
+                <artifactId>lz4-java</artifactId>
+                <version>${lz4.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.github.luben</groupId>
+                <artifactId>zstd-jni</artifactId>
+                <version>${zstd.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
                 <groupId>io.papermc.paper</groupId>
                 <artifactId>paper-api</artifactId>
                 <version>${paper.version}</version>
@@ -75,7 +133,11 @@
     <build>
         <pluginManagement>
             <plugins>
-                <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+                <plugin>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                    <configuration><compilerArgs><arg>-proc:none</arg></compilerArgs></configuration>
+                </plugin>
                 <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version></plugin>
                 <plugin><artifactId>maven-jar-plugin</artifactId><version>3.4.1</version></plugin>
                 <plugin><artifactId>maven-shade-plugin</artifactId><version>3.5.3</version></plugin>

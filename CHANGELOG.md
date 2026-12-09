@@ -13,5 +13,6 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - 104 headless tests.
 ### Fixed
 - Maven build: pin FAWE directly instead of the lagging BOM, and add the EngineHub repository required by FAWE's `lin-bus` dependency.
+- Maven test classpath: declare FAWE's runtime libraries (parallelgzip, lz4-java, zstd-jni, Guava, fastutil, Gson, log4j-api, commons-lang3) explicitly; silence the annotation-processing notice.
 ### Known gaps
 - Not yet verified on a live Paper server; Maven build and CI workflow not yet executed.

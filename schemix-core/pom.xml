@@ -21,6 +21,15 @@
             <scope>provided</scope>
             <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
         </dependency>
+        <!-- runtime libraries FAWE needs, declared so unit tests can run headlessly (see parent pom) -->
+        <dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>it.unimi.dsi</groupId><artifactId>fastutil</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.google.code.gson</groupId><artifactId>gson</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-api</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>org.apache.commons</groupId><artifactId>commons-lang3</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>org.anarres</groupId><artifactId>parallelgzip</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>org.lz4</groupId><artifactId>lz4-java</artifactId><scope>provided</scope></dependency>
+        <dependency><groupId>com.github.luben</groupId><artifactId>zstd-jni</artifactId><scope>provided</scope></dependency>
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>

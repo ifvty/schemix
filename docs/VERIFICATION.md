@@ -23,7 +23,7 @@ Be skeptical of any library that does not tell you this.
   `BukkitAdapter` conversions, the Bukkit scheduler bridge and the example plugin were never executed.
 * **`schemix-bukkit` and `schemix-example` were compiled against minimal hand-written Bukkit stubs** (`tools/stubs`), not the real Paper API.
   Signatures used are basic and long-stable, but this is not a substitute for compiling against Paper.
-* **The Maven build and the GitHub Actions workflow were never run** (the authoring sandbox could not reach Maven Central). Dependency versions in `pom.xml` need verification.
+* **The Maven build had not been run by the author.** The first real `mvn verify` (run by a user) failed: the BOM resolved an old FAWE (2.12.3, not the 2.16.x the code was tested against) and the EngineHub repository (needed for `lin-bus`) was missing. Both were fixed in `pom.xml`, but the fixed build has still not been confirmed to pass; further dependency problems are possible. The GitHub Actions workflow was also never run.
 * **Upstream WorldEdit (non-FAWE) API parity.** Code was compiled against FAWE's copy of the WorldEdit API. In upstream WorldEdit `WorldEditException` is checked while in FAWE it is unchecked;
   the code is written to compile either way, but this was not compiled against upstream. `SPONGE_V3` is resolved lazily so older builds report `UnsupportedFeatureException`.
 * Entity copying and block-state property rotation (stairs/logs): the test registry has no properties or entity types.

@@ -11,5 +11,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - `SchematicLibrary` with LRU bound and coalesced loads.
 - `WorldEditBackend` / `FaweBackend` with runtime detection; `schemix-bukkit` bootstrap; example plugin.
 - 104 headless tests.
+### Fixed
+- Maven build: pin FAWE directly instead of the lagging BOM, and add the EngineHub repository required by FAWE's `lin-bus` dependency.
 ### Known gaps
 - Not yet verified on a live Paper server; Maven build and CI workflow not yet executed.

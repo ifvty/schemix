@@ -29,26 +29,33 @@
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!-- Verify the newest values before releasing:
-             BOM: https://central.sonatype.com/artifact/com.intellectualsites.bom/bom-newest
-             FAWE API docs: https://intellectualsites.gitbook.io/fastasyncworldedit/api/api-usage -->
-        <intellectualsites.bom.version>1.52</intellectualsites.bom.version>
+        <!-- FAWE is pinned directly: the intellectualsites "bom-newest" BOM lags several FAWE releases behind.
+             The API was developed and tested against FAWE 2.16.3; 2.16.1 is confirmed on Maven Central, bump to 2.16.3 if it resolves for you.
+             Check: https://central.sonatype.com/artifact/com.fastasyncworldedit/FastAsyncWorldEdit-Core -->
+        <fawe.version>2.16.1</fawe.version>
         <paper.version>1.21.8-R0.1-SNAPSHOT</paper.version>
         <junit.version>5.10.2</junit.version>
     </properties>
 
     <repositories>
         <repository><id>papermc</id><url>https://repo.papermc.io/repository/maven-public/</url></repository>
+        <!-- FAWE depends on org.enginehub.lin-bus, which is only published here -->
+        <repository><id>enginehub</id><url>https://maven.enginehub.org/repo/</url></repository>
     </repositories>
 
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.intellectualsites.bom</groupId>
-                <artifactId>bom-newest</artifactId>
-                <version>${intellectualsites.bom.version}</version>
-                <scope>import</scope>
-                <type>pom</type>
+                <groupId>com.fastasyncworldedit</groupId>
+                <artifactId>FastAsyncWorldEdit-Core</artifactId>
+                <version>${fawe.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.fastasyncworldedit</groupId>
+                <artifactId>FastAsyncWorldEdit-Bukkit</artifactId>
+                <version>${fawe.version}</version>
+                <scope>provided</scope>
             </dependency>
             <dependency>
                 <groupId>io.papermc.paper</groupId>

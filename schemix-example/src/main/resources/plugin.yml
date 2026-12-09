@@ -1,0 +1,10 @@
+name: SchemixExample
+version: 1.0.0
+main: dev.schemix.example.SchemixExamplePlugin
+api-version: "1.21"
+# FastAsyncWorldEdit declares `provides: [WorldEdit]`, so this single line works with both.
+depend: [WorldEdit]
+commands:
+  schemix:
+    description: Schemix demo commands
+    usage: /schemix <list|paste|copy|undo|redo>

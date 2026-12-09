@@ -1,0 +1,21 @@
+# Build output
+target/
+build/
+dist/
+*.class
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+# OS
+.DS_Store
+Thumbs.db
+# Logs
+*.log
+hs_err_pid*
+
+# FAWE disk cache created if tests are run from the repo root
+clipboard/

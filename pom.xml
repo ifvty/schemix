@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NOTE: This build file was written carefully but could NOT be executed by the author (the authoring sandbox cannot
+  reach Maven Central). The sources and tests were verified with plain javac + JUnit instead (see tools/test-core.sh
+  and docs/VERIFICATION.md). Please run `mvn -B verify` and report any dependency-version problems.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>dev.schemix</groupId>
+    <artifactId>schemix-parent</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>Schemix Parent</name>
+    <description>Fluent schematic manipulation API for WorldEdit and FastAsyncWorldEdit</description>
+    <url>https://github.com/your-org/schemix</url>
+
+    <licenses>
+        <license><name>MIT License</name><url>https://opensource.org/licenses/MIT</url></license>
+    </licenses>
+
+    <modules>
+        <module>schemix-core</module>
+        <module>schemix-bukkit</module>
+        <module>schemix-example</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Verify the newest values before releasing:
+             BOM: https://central.sonatype.com/artifact/com.intellectualsites.bom/bom-newest
+             FAWE API docs: https://intellectualsites.gitbook.io/fastasyncworldedit/api/api-usage -->
+        <intellectualsites.bom.version>1.52</intellectualsites.bom.version>
+        <paper.version>1.21.8-R0.1-SNAPSHOT</paper.version>
+        <junit.version>5.10.2</junit.version>
+    </properties>
+
+    <repositories>
+        <repository><id>papermc</id><url>https://repo.papermc.io/repository/maven-public/</url></repository>
+    </repositories>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.intellectualsites.bom</groupId>
+                <artifactId>bom-newest</artifactId>
+                <version>${intellectualsites.bom.version}</version>
+                <scope>import</scope>
+                <type>pom</type>
+            </dependency>
+            <dependency>
+                <groupId>io.papermc.paper</groupId>
+                <artifactId>paper-api</artifactId>
+                <version>${paper.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+                <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version></plugin>
+                <plugin><artifactId>maven-jar-plugin</artifactId><version>3.4.1</version></plugin>
+                <plugin><artifactId>maven-shade-plugin</artifactId><version>3.5.3</version></plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

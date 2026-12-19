@@ -254,7 +254,5 @@ Layout: `schemix-core` (engine and API), `schemix-bukkit` (one-line bootstrap), 
 Architecture notes: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits and license
-Created and maintained by **ifvty**.
-
-Copyright (c) 2026 ifvty. **All rights reserved.** See [LICENSE](LICENSE). Without written permission from the copyright holder, no right is granted to use, copy,
+**All rights reserved.** See [LICENSE](LICENSE). Without written permission from the copyright holder, no right is granted to use, copy,
 modify or redistribute this software. WorldEdit, FastAsyncWorldEdit and Paper are third-party projects under their own licenses.

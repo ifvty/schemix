@@ -43,26 +43,48 @@ schematic.save(file);
 | Backends | `WorldEditBackend` (stable API only) and `FaweBackend` (queue-aware, worker-thread safe), auto-detected |
 
 ## Install
-Schemix is designed to be **shaded and relocated** into your plugin. Your plugin needs WorldEdit **or** FAWE installed at runtime
-(`depend: [WorldEdit]` in `plugin.yml` works for both because FAWE `provides: [WorldEdit]`).
+Schemix is designed to be **bundled (shaded) and relocated** into your plugin. WorldEdit **or** FAWE must be installed on the server
+(`depend: [WorldEdit]` in `plugin.yml` works for both because FAWE `provides: [WorldEdit]`). Requires **Java 21**.
 
-Maven (after you publish or `mvn install` the project):
+Releases are served through [JitPack](https://jitpack.io). Check the JitPack page of the tag you want for the exact dependency line.
+
+**Gradle (Groovy)**
+```groovy
+repositories {
+    maven { url 'https://jitpack.io' }
+    maven { url 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url 'https://maven.enginehub.org/repo/' }   // FAWE's lin-bus dependency
+}
+dependencies {
+    implementation 'com.github.ifvty.Schemix:schemix-bukkit:v1.0.0'   // brings schemix-core
+
+    // Schemix exposes WorldEdit types, so compile against them. The server provides them at runtime.
+    compileOnly 'io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT'
+    compileOnly 'com.fastasyncworldedit:FastAsyncWorldEdit-Core:2.16.1'
+    compileOnly('com.fastasyncworldedit:FastAsyncWorldEdit-Bukkit:2.16.1') { transitive = false }
+}
+```
+**Maven**
 ```xml
+<repositories>
+  <repository><id>jitpack.io</id><url>https://jitpack.io</url></repository>
+  <repository><id>enginehub</id><url>https://maven.enginehub.org/repo/</url></repository>
+</repositories>
 <dependency>
-  <groupId>dev.schemix</groupId>
-  <artifactId>schemix-bukkit</artifactId>   <!-- brings schemix-core -->
-  <version>1.0.0</version>
+  <groupId>com.github.ifvty.Schemix</groupId>
+  <artifactId>schemix-bukkit</artifactId>
+  <version>v1.0.0</version>
 </dependency>
 ```
-Gradle:
-```kotlin
-implementation("dev.schemix:schemix-bukkit:1.0.0")
+Add the same `provided`/`compileOnly` WorldEdit/FAWE and Paper dependencies as above.
+
+**Always relocate it** so it cannot clash with other plugins that also bundle it. Gradle Shadow:
+```groovy
+shadowJar { relocate 'dev.schemix', 'your.plugin.libs.schemix' }
 ```
-Relocate it (Maven Shade shown; see `schemix-example/pom.xml`):
-```xml
-<relocation><pattern>dev.schemix</pattern><shadedPattern>your.plugin.libs.schemix</shadedPattern></relocation>
-```
-Requires **Java 21** (current FAWE targets Java 21).
+Maven Shade: `<relocation><pattern>dev.schemix</pattern><shadedPattern>your.plugin.libs.schemix</shadedPattern></relocation>` (see `schemix-example/pom.xml`).
+
+**Building locally instead:** `mvn -B -ntp install -DskipTests -pl schemix-core,schemix-bukkit -am`, then add `mavenLocal()` to your repositories and use `dev.schemix:schemix-bukkit:1.0.0`.
 
 ## Getting started
 ```java

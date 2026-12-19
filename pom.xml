@@ -14,7 +14,7 @@
     <packaging>pom</packaging>
     <name>Schemix Parent</name>
     <description>Fluent schematic manipulation API for WorldEdit and FastAsyncWorldEdit</description>
-    <url>https://github.com/your-org/schemix</url>
+    <url>https://github.com/ifvty/Schemix</url>
 
     <licenses>
         <license><name>MIT License</name><url>https://opensource.org/licenses/MIT</url></license>

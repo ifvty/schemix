@@ -1,0 +1,6 @@
+# Build config for https://jitpack.io (publishes every git tag automatically).
+# Only the library modules are built; the example plugin and the tests are skipped on JitPack.
+jdk:
+  - openjdk21
+install:
+  - mvn -B -ntp install -DskipTests -pl schemix-core,schemix-bukkit -am

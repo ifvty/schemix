@@ -1,7 +1,12 @@
 # Changelog
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses [SemVer](https://semver.org/).
 
-## [1.0.0] - Unreleased
+## [1.1.0] - Unreleased
+### Changed
+- **BREAKING:** the Java package is now `net.ifvty.schemix` (was `dev.schemix`) and the Maven groupId is `net.ifvty`. Update imports and relocation patterns.
+- License changed to "All Rights Reserved" (see LICENSE). Project metadata now lists ifvty as author.
+
+## [1.0.0] - Superseded (never publish or reuse a published tag; use 1.1.0)
 ### Added
 - `Schematic`: load/save (Sponge v2/v3), async variants, atomic saves, integrity verification, lazy `rotate`/`flip`, sub-area `copy`/`cut`, metadata.
 - `Area`: `copy`, `cut`, `replace`, `fill`, `clear`, `cloneTo`, `move` for worlds, extents and schematics.

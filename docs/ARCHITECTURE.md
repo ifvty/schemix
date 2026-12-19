@@ -2,10 +2,10 @@
 
 ```
 schemix-core        (compile: WorldEdit/FAWE API only; Bukkit referenced from one class, loaded lazily)
- |- dev.schemix            public API: Schematic, Area, Target, Space, Rotation, Axis, EditResult, UndoHandle, SchematicLibrary, Schemix, config, exceptions
- |- dev.schemix.op         builders (Paste/Copy/Replace/Fill/Clone), OperationHandle, TaskHandle (state, progress, cancel)
- |- dev.schemix.backend    EditBackend (WorldEdit | FAWE), Edit, MainThreadScheduler, Backends (detection)
- |- dev.schemix.internal   Engine (all WorldEdit calls, extent based), Applier (snapshot -> apply -> rollback), BukkitBridge
+ |- net.ifvty.schemix            public API: Schematic, Area, Target, Space, Rotation, Axis, EditResult, UndoHandle, SchematicLibrary, Schemix, config, exceptions
+ |- net.ifvty.schemix.op         builders (Paste/Copy/Replace/Fill/Clone), OperationHandle, TaskHandle (state, progress, cancel)
+ |- net.ifvty.schemix.backend    EditBackend (WorldEdit | FAWE), Edit, MainThreadScheduler, Backends (detection)
+ |- net.ifvty.schemix.internal   Engine (all WorldEdit calls, extent based), Applier (snapshot -> apply -> rollback), BukkitBridge
 schemix-bukkit      SchemixBukkit.enable(plugin): main-thread scheduler + config
 schemix-example     demo plugin
 ```

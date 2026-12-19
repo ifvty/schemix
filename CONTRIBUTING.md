@@ -1,6 +1,9 @@
 # Contributing to Schemix
 
-Thanks for helping! Quick rules:
+Thanks for helping! Schemix is created and maintained by **ifvty** and all rights are reserved (see [LICENSE](LICENSE)).
+By opening a pull request you confirm that you wrote the contribution (or may submit it) and that it may be used and distributed as part of Schemix under its license.
+
+Quick rules:
 
 1. **Open an issue first** for anything bigger than a bug fix, so the API stays small and consistent.
 2. **Java 21**, no new runtime dependencies in `schemix-core` (WorldEdit/FAWE API only). Never use NMS.

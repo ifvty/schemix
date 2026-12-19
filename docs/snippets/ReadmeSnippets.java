@@ -1,7 +1,7 @@
 import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.world.World;
-import dev.schemix.*;
-import dev.schemix.op.OperationHandle;
+import net.ifvty.schemix.*;
+import net.ifvty.schemix.op.OperationHandle;
 import org.bukkit.Location;
 
 import java.nio.file.Path;

@@ -19,7 +19,7 @@ Be skeptical of any library that does not tell you this.
 * A failure while taking a snapshot was reported without saying the world was untouched. Fixed.
 
 ## NOT verified
-* **Any run on a live server** (Paper + WorldEdit, Paper + FAWE). `WorldEditBackend.open` and `FaweBackend.open` (real `EditSession` creation),
+* **Any automated test on a live server** (Paper + WorldEdit, Paper + FAWE). `WorldEditBackend.open` and `FaweBackend.open` (real `EditSession` creation),
   `BukkitAdapter` conversions, the Bukkit scheduler bridge and the example plugin were never executed.
 * **`schemix-bukkit` and `schemix-example` were compiled against minimal hand-written Bukkit stubs** (`tools/stubs`), not the real Paper API.
   Signatures used are basic and long-stable, but this is not a substitute for compiling against Paper.

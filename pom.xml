@@ -8,17 +8,31 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>dev.schemix</groupId>
+    <groupId>net.ifvty</groupId>
     <artifactId>schemix-parent</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <packaging>pom</packaging>
     <name>Schemix Parent</name>
     <description>Fluent schematic manipulation API for WorldEdit and FastAsyncWorldEdit</description>
-    <url>https://github.com/ifvty/Schemix</url>
+    <url>https://github.com/your-org/schemix</url>
 
     <licenses>
-        <license><name>MIT License</name><url>https://opensource.org/licenses/MIT</url></license>
+        <license>
+            <name>All Rights Reserved</name>
+            <url>https://github.com/ifvty/Schemix/blob/main/LICENSE</url>
+            <distribution>repo</distribution>
+        </license>
     </licenses>
+
+    <developers>
+        <developer><id>ifvty</id><name>ifvty</name><url>https://github.com/ifvty</url></developer>
+    </developers>
+
+    <scm>
+        <url>https://github.com/ifvty/Schemix</url>
+        <connection>scm:git:https://github.com/ifvty/Schemix.git</connection>
+        <developerConnection>scm:git:git@github.com:ifvty/Schemix.git</developerConnection>
+    </scm>
 
     <modules>
         <module>schemix-core</module>

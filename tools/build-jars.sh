@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 FAWE_JAR=${FAWE_JAR:-/tmp/deps/fawe.jar}; L=${LIBS:-/usr/share/java}
 CP=$FAWE_JAR:$L/guava.jar:$L/fastutil.jar:$L/gson.jar:$L/log4j-api.jar:$L/commons-lang3.jar
-V=1.0.0
+V=1.1.0
 rm -rf build dist && mkdir -p build/stubs build/core build/bukkit build/example dist
 javac --release 21 -d build/stubs $(find tools/stubs -name '*.java')
 javac --release 21 -Xlint:all,-path,-deprecation,-removal -Werror -d build/core -cp "$CP:build/stubs" $(find schemix-core/src/main -name '*.java')

@@ -23,7 +23,7 @@ public final class ReplaceBuilder extends OpBuilder<ReplaceBuilder, EditResult> 
     private Pattern to;
 
     public ReplaceBuilder(Space space, CuboidRegion region) {
-        super(Schemix.context());
+        super(space instanceof Schematic schematic ? schematic.context() : Schemix.context());
         this.space = space;
         this.region = region;
     }

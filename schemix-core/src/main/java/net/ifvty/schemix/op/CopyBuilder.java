@@ -20,7 +20,7 @@ public final class CopyBuilder extends OpBuilder<CopyBuilder, Schematic> {
     private String name;
 
     public CopyBuilder(Space space, CuboidRegion region, boolean cut) {
-        super(Schemix.context());
+        super(space instanceof Schematic schematic ? schematic.context() : Schemix.context());
         this.space = space;
         this.region = region;
         this.cut = cut;

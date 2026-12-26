@@ -29,7 +29,7 @@ public final class TaskHandle<T> implements OperationHandle<T>, TaskContext, Run
     @Override public String stage() { return stage; }
 
     @Override
-    public boolean cancel() {
+    public synchronized boolean cancel() {
         if (state.get().isDone() || pastPointOfNoReturn.get()) return false;
         if (state.compareAndSet(OperationState.QUEUED, OperationState.CANCELLED)) {
             future.cancel(false);
@@ -73,7 +73,10 @@ public final class TaskHandle<T> implements OperationHandle<T>, TaskContext, Run
     }
 
     @Override
-    public void pointOfNoReturn() { pastPointOfNoReturn.set(true); }
+    public synchronized void pointOfNoReturn() {
+        checkCancelled();
+        pastPointOfNoReturn.set(true);
+    }
 
     // ---- Runnable ----
     @Override

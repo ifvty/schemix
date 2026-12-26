@@ -23,17 +23,6 @@ Schemix wraps WorldEdit's clipboard and edit APIs in a small, consistent interfa
 clone, move, replace, fill and clear, with asynchronous execution, progress, cancellation, undo/redo and automatic rollback.
 It uses only public WorldEdit/FAWE APIs (no NMS, no server internals).
 
-## Status
-**Beta (1.1.0).** What that means in practice:
-
-| Area | State |
-|---|---|
-| Core engine (transforms, copy/cut/paste/replace/clone/move, undo, scheduling, cancellation, rollback, file IO, library) | **104 automated tests**, run headlessly against WorldEdit/FAWE's real clipboard and schematic code (FAWE 2.16.3 API) |
-| Behaviour on a live Paper server with WorldEdit and with FAWE | **Not yet covered by automated tests.** Please report results |
-| Entities, block-state rotation (stairs, logs, ...), very large schematics | Delegated to WorldEdit; **not** covered by the tests |
-
-Full details, known gaps and test caveats: [docs/VERIFICATION.md](docs/VERIFICATION.md).
-
 ## Contents
 [Features](#features) · [Requirements](#requirements) · [Installation](#installation) · [Quick start](#quick-start) · [Threading model](#threading-model) ·
 [API guide](#api-guide) · [Undo, cancellation, progress](#undo-cancellation-and-progress) · [Error handling](#error-handling) ·

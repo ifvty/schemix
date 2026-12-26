@@ -23,7 +23,7 @@ public final class CloneBuilder extends OpBuilder<CloneBuilder, EditResult> {
     private boolean entities = true;
 
     public CloneBuilder(Space space, CuboidRegion region, Target target, boolean move) {
-        super(Schemix.context());
+        super(space instanceof Schematic schematic ? schematic.context() : Schemix.context());
         this.space = space;
         this.region = region;
         this.target = Objects.requireNonNull(target, "target");

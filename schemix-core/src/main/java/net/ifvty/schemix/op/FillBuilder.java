@@ -19,7 +19,7 @@ public final class FillBuilder extends OpBuilder<FillBuilder, EditResult> {
     private Pattern pattern;
 
     public FillBuilder(Space space, CuboidRegion region, boolean clear) {
-        super(Schemix.context());
+        super(space instanceof Schematic schematic ? schematic.context() : Schemix.context());
         this.space = space;
         this.region = region;
         if (clear) this.pattern = BlockTypes.AIR.getDefaultState();

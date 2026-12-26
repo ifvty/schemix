@@ -67,6 +67,10 @@ public final class Applier {
     }
 
     private static Exception rollback(SchemixContext ctx, Space space, List<UndoHandle.Snapshot> snaps, Throwable cause) {
+        // Schematic edits use a private working copy. A failed commit leaves the original untouched.
+        if (space instanceof Schematic) {
+            return new OperationFailedException("Schematic edit failed; the working copy was discarded: " + cause, cause);
+        }
         if (snaps.isEmpty()) {
             return new OperationFailedException("Edit failed and was not undoable, so the world may be partially modified: " + cause, cause);
         }

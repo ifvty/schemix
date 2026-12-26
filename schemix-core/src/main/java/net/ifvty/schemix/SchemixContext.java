@@ -84,10 +84,15 @@ public final class SchemixContext implements AutoCloseable {
         }
     }
 
-    /** Stops accepting work and interrupts nothing: running tasks finish, queued tasks are dropped. */
+    /** Stops accepting work, cancels queued worker tasks, and lets running tasks finish. */
     @Override
     public void close() {
-        executor.shutdownNow();
+        executor.shutdown();
+        java.util.List<Runnable> pending = new java.util.ArrayList<>();
+        executor.getQueue().drainTo(pending);
+        for (Runnable task : pending) {
+            if (task instanceof TaskHandle<?> handle) handle.cancel();
+        }
     }
 
     public boolean isShutdown() { return executor.isShutdown(); }
